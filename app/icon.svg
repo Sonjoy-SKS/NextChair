@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="NextChair">
+  <!--
+    The app mark is the SerialTicket — the same object the whole interface is
+    built out of, reduced until it still reads at 16px in a browser tab.
+
+    Deliberately not a chair or a pair of scissors: every salon app uses those,
+    and neither says "your turn", which is what this product is actually about.
+
+    Drawn with the ticket punched OUT of the brand plate rather than laid on top
+    of it, so the notches stay visible when the icon is scaled down — a 2px white
+    outline would disappear, a 6px hole does not.
+  -->
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#12A88C"/>
+      <stop offset="0.52" stop-color="#0F8FB0"/>
+      <stop offset="1" stop-color="#6B4FE0"/>
+    </linearGradient>
+    <mask id="punch">
+      <rect width="64" height="64" fill="#000"/>
+      <!-- the ticket body -->
+      <rect x="14" y="17" width="36" height="30" rx="5" fill="#fff"/>
+      <!-- perforation: notches bitten out of both long edges -->
+      <circle cx="14" cy="26" r="3.4" fill="#000"/>
+      <circle cx="14" cy="38" r="3.4" fill="#000"/>
+      <circle cx="50" cy="26" r="3.4" fill="#000"/>
+      <circle cx="50" cy="38" r="3.4" fill="#000"/>
+      <!-- the number line: one bold stroke, the serial itself -->
+      <rect x="22" y="29.5" width="20" height="5" rx="2.5" fill="#000"/>
+    </mask>
+  </defs>
+
+  <rect width="64" height="64" rx="15" fill="url(#brand)"/>
+  <rect width="64" height="64" rx="15" fill="#fff" mask="url(#punch)"/>
+</svg>

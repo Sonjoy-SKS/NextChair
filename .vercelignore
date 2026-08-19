@@ -1,0 +1,35 @@
+# Files never worth uploading to Vercel.
+#
+# This only matters if you deploy with the `vercel` CLI from this folder. The
+# normal path — importing the GitHub repo, as docs/DEPLOY.md describes — uses
+# .gitignore instead, and this file is not consulted at all.
+#
+# ⚠ When this file exists it REPLACES .gitignore for CLI uploads, so anything
+# that must not ship has to be listed here too. Keep the two in step.
+
+# installed and generated — Vercel rebuilds both from package.json
+node_modules
+.next
+out
+build
+coverage
+
+# the local PGlite database. 40+ MB of it, and meaningless in production,
+# where DATABASE_URL points at Neon instead.
+.data
+
+# secrets. Environment variables belong in the Vercel dashboard, never in the
+# upload. .env.example is a template with no values and is harmless either way.
+.env
+.env.*
+!.env.example
+
+# local noise
+.git
+.vercel
+*.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db
+.idea
+.vscode
